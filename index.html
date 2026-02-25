@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Railway Crossing Control</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-train"></i> Railway Crossing Control System</h1>
+            <p class="subtitle">Verilog Backend | Web Frontend | Real-time Control</p>
+            <div class="server-status">
+                <span id="status-indicator" class="status-offline">●</span>
+                <span id="status-text">Connecting to server...</span>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Left Panel: Status Display -->
+            <div class="status-panel">
+                <h2><i class="fas fa-info-circle"></i> System Status</h2>
+                
+                <div class="status-item">
+                    <span class="label">System State:</span>
+                    <span id="system-state" class="state-idle">IDLE</span>
+                </div>
+                
+                <div class="status-item">
+                    <span class="label">Traffic Lights:</span>
+                    <div class="traffic-light">
+                        <div class="light green" id="light-green" title="Green Light"></div>
+                        <div class="light yellow" id="light-yellow" title="Yellow Light"></div>
+                        <div class="light red" id="light-red" title="Red Light"></div>
+                    </div>
+                </div>
+                
+                <div class="status-item">
+                    <span class="label">Barrier Status:</span>
+                    <div class="barrier-display">
+                        <div class="barrier" id="barrier-visual"></div>
+                        <span id="barrier-text" class="barrier-up">UP</span>
+                    </div>
+                </div>
+                
+                <div class="status-item">
+                    <span class="label">Countdown Timer:</span>
+                    <div class="countdown-display" id="countdown-display">9</div>
+                </div>
+                
+                <div class="status-item">
+                    <span class="label">Alarm Status:</span>
+                    <div class="alarm-display" id="alarm-display">
+                        <i class="fas fa-volume-mute"></i> SILENT
+                    </div>
+                </div>
+                
+                <div class="status-grid">
+                    <div class="status-card">
+                        <h3>Input Sensors</h3>
+                        <div class="sensor-status">
+                            <div class="sensor">
+                                <span>Approach Sensor:</span>
+                                <span id="sensor-approach" class="sensor-off">OFF</span>
+                            </div>
+                            <div class="sensor">
+                                <span>Exit Sensor:</span>
+                                <span id="sensor-exit" class="sensor-off">OFF</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="status-card">
+                        <h3>Control Status</h3>
+                        <div class="control-status">
+                            <div class="control">
+                                <span>Emergency:</span>
+                                <span id="emergency-status" class="control-off">INACTIVE</span>
+                            </div>
+                            <div class="control">
+                                <span>Maintenance:</span>
+                                <span id="maintenance-status" class="control-off">DISABLED</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Controls -->
+            <div class="control-panel">
+                <h2><i class="fas fa-gamepad"></i> Control Panel</h2>
+                
+                <div class="control-section">
+                    <h3>Train Simulation</h3>
+                    <div class="button-group">
+                        <button class="btn btn-primary" id="btn-train-approach">
+                            <i class="fas fa-train"></i> Train Approaches
+                        </button>
+                        <button class="btn btn-secondary" id="btn-train-exit">
+                            <i class="fas fa-sign-out-alt"></i> Train Exits
+                        </button>
+                        <button class="btn btn-warning" id="btn-countdown">
+                            <i class="fas fa-clock"></i> Start Countdown
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="control-section">
+                    <h3>Emergency Controls</h3>
+                    <div class="button-group">
+                        <button class="btn btn-emergency" id="btn-emergency">
+                            <i class="fas fa-exclamation-triangle"></i> Emergency Stop
+                        </button>
+                        <button class="btn btn-reset" id="btn-reset">
+                            <i class="fas fa-redo"></i> Reset System
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="control-section">
+                    <h3>Maintenance Mode</h3>
+                    <div class="toggle-group">
+                        <span class="toggle-label">Maintenance Mode:</span>
+                        <label class="switch">
+                            <input type="checkbox" id="toggle-maintenance">
+                            <span class="slider"></span>
+                        </label>
+                        <span id="maintenance-label" class="toggle-status">OFF</span>
+                    </div>
+                    <div class="button-group">
+                        <button class="btn btn-manual" id="btn-barrier-up">
+                            <i class="fas fa-arrow-up"></i> Barrier Up
+                        </button>
+                        <button class="btn btn-manual" id="btn-barrier-down">
+                            <i class="fas fa-arrow-down"></i> Barrier Down
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="control-section">
+                    <h3>Simulation</h3>
+                    <div class="button-group">
+                        <button class="btn btn-simulation" id="btn-auto-sim">
+                            <i class="fas fa-play-circle"></i> Start Auto Simulation
+                        </button>
+                        <button class="btn btn-stop" id="btn-stop-sim">
+                            <i class="fas fa-stop-circle"></i> Stop Simulation
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="connection-info">
+                    <h3>Connection Status</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span>Server:</span>
+                            <span id="server-addr">localhost:5000</span>
+                        </div>
+                        <div class="info-item">
+                            <span>Last Update:</span>
+                            <span id="last-update">--:--:--</span>
+                        </div>
+                        <div class="info-item">
+                            <span>State Updates:</span>
+                            <span id="update-count">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Log Panel -->
+        <div class="log-panel">
+            <h2><i class="fas fa-clipboard-list"></i> Event Log</h2>
+            <div class="log-controls">
+                <button class="btn btn-small" id="btn-clear-log">
+                    <i class="fas fa-trash"></i> Clear Log
+                </button>
+                <button class="btn btn-small" id="btn-pause-log">
+                    <i class="fas fa-pause"></i> Pause
+                </button>
+            </div>
+            <div class="log-container" id="log-container">
+                <div class="log-entry">System initialized. Waiting for connection...</div>
+            </div>
+        </div>
+
+        <!-- Visual Simulation -->
+        <div class="simulation-panel">
+            <h2><i class="fas fa-eye"></i> Visual Simulation</h2>
+            <div class="simulation-area">
+                <div class="railway-track">
+                    <div class="train" id="train-visual"></div>
+                </div>
+                <div class="road">
+                    <div class="car" id="car-visual"></div>
+                </div>
+                <div class="crossing">
+                    <div class="barrier-left" id="barrier-left"></div>
+                    <div class="barrier-right" id="barrier-right"></div>
+                </div>
+                <div class="labels">
+                    <span class="label-track">Railway Track</span>
+                    <span class="label-road">Road</span>
+                    <span class="label-crossing">Crossing Zone</span>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Railway Crossing Control System | Verilog Backend + Web Frontend</p>
+            <p class="version">Version 1.0 | Real-time Simulation</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.5.0/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

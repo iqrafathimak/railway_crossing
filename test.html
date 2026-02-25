@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Railway Test</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        button { padding: 10px 20px; margin: 5px; }
+    </style>
+</head>
+<body>
+    <h1>🚂 Railway Test Page</h1>
+    <p>If you see this, HTML works!</p>
+    
+    <button onclick="test()">Test JavaScript</button>
+    <div id="result"></div>
+    
+    <script>
+    function test() {
+        document.getElementById('result').innerHTML = 
+            '✅ JavaScript works! Server: ' + 
+            '<a href="http://localhost:5000/api/state">Click to test API</a>';
+    }
+    </script>
+</body>
+</html>
